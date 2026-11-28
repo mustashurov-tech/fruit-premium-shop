@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fruit Premium — премиальные фрукты</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="brand">FRUIT <span>PREMIUM</span></div>
+  <div class="sub">Отборные фрукты и ягоды • Москва и МО</div>
+  <div class="hero-text">Выбираем качество,<br>которое не стыдно подарить.</div>
+</header>
+
+<main>
+  <div class="chips" id="categories"></div>
+  <section id="catalog" class="grid"></section>
+
+  <section class="reviews-section">
+    <div class="section-title">
+      <span>Отзывы клиентов</span>
+      <small>Что говорят о заказах</small>
+    </div>
+    <div class="reviews" id="reviews"></div>
+  </section>
+</main>
+
+<div class="cartbar" id="cartbar" hidden>
+  <div><b id="cartCount">0</b> товара</div>
+  <button onclick="openCart()">Корзина · <span id="cartTotal">0</span> ₽</button>
+</div>
+
+<div class="modal" id="cartModal" hidden>
+  <div class="sheet">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>Ваш заказ</h2>
+    <div id="cartItems"></div>
+    <div class="total">Итого: <b id="modalTotal">0 ₽</b></div>
+    <button class="primary" onclick="openCheckout()">Оформить заказ</button>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal" hidden>
+  <div class="sheet">
+    <button class="close" onclick="closeCheckout()">×</button>
+    <h2>Доставка</h2>
+    <form id="checkoutForm">
+      <input name="name" placeholder="Имя" required>
+      <input name="phone" placeholder="Телефон" required>
+      <select name="city"><option>Москва</option><option>Московская область</option></select>
+      <input name="address" placeholder="Адрес доставки" required>
+      <input type="date" name="date" required>
+      <select name="time">
+        <option>10:00–13:00</option>
+        <option>13:00–16:00</option>
+        <option>16:00–19:00</option>
+        <option>19:00–22:00</option>
+      </select>
+      <textarea name="comment" placeholder="Комментарий к заказу"></textarea>
+      <div class="notice">💳 Оплата при получении</div>
+      <button class="primary" type="submit">Подтвердить заказ</button>
+    </form>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
